@@ -34,10 +34,10 @@ export default function StudentOverlay({ batchId, onBack, onSelectStudent }) {
       '/assets/angkatan3/4.webp',
     ],
     4: [
-      'https://picsum.photos/seed/angkatan4_1/800/500',
-      'https://picsum.photos/seed/angkatan4_2/800/500',
-      'https://picsum.photos/seed/angkatan4_3/800/500',
-      'https://picsum.photos/seed/angkatan4_4/800/500',
+      '/assets/angkatan4/1.webp',
+      '/assets/angkatan4/2.webp',
+      '/assets/angkatan4/3.webp',
+      '/assets/angkatan4/4.webp',
     ],
   };
 
@@ -58,6 +58,7 @@ export default function StudentOverlay({ batchId, onBack, onSelectStudent }) {
       title: 'Buku Tahunan Sekolah - Angkatan 3',
       url: 'https://online.fliphtml5.com/izvhs/BTS-angkatan-3-2026/',
     },
+    // Angkatan 4 (2027) - BELUM TERSEDIA (SOON)
   };
 
   // ===== CEK APAKAH ANGKATAN PUNYA FLIPHTML5 =====
@@ -163,9 +164,13 @@ export default function StudentOverlay({ batchId, onBack, onSelectStudent }) {
           {/* ===== JUDUL ===== */}
           <div className="overlay-head">
             <div>
-              <h2>Daftar Alumni — {batch?.label}</h2>
+              <h2>
+                Daftar Alumni — {batch?.label}
+                {batch?.soon && <span className="soon-badge">Soon</span>}
+              </h2>
               <p>
                 Lulus tahun {batch?.tahun} · {studentsByBatch.length} alumni
+                {batch?.soon && ' · Data belum tersedia'}
               </p>
             </div>
           </div>
@@ -192,6 +197,10 @@ export default function StudentOverlay({ batchId, onBack, onSelectStudent }) {
                   <img
                     src={photoSlides[currentSlide]}
                     alt={`Slide ${currentSlide + 1}`}
+                    loading="lazy"
+                    decoding="async"
+                    width="1200"
+                    height="675"
                   />
                 )}
                 <div className="slide-counter">
@@ -245,7 +254,14 @@ export default function StudentOverlay({ batchId, onBack, onSelectStudent }) {
             {studentsByBatch.map((s) => (
               <div className="student-card" key={s.id}>
                 <div className="student-photo">
-                  <img src={s.foto} alt={s.nama} />
+                  <img
+                    src={s.foto}
+                    alt={s.nama}
+                    loading="lazy"
+                    decoding="async"
+                    width="74"
+                    height="74"
+                  />
                 </div>
                 <h4>{s.nama}</h4>
                 <div className="status">{s.jurusan}</div>

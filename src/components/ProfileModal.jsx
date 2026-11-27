@@ -29,7 +29,14 @@ export default function ProfileModal({ student, onClose }) {
             </svg>
           </button>
           <div className="modal-photo">
-            <img src={student.foto} alt={student.nama} />
+            <img
+              src={student.foto}
+              alt={student.nama}
+              loading="lazy"
+              decoding="async"
+              width="100"
+              height="100"
+            />
           </div>
           <h3 className="modal-name">{student.nama}</h3>
           <div className="modal-sub">{student.jurusan}</div>

@@ -57,6 +57,7 @@ export default function MapSection() {
               src="https://raw.githubusercontent.com/djaiss/mapsicon/master/all/id/vector.svg"
               alt="Peta Indonesia"
               className="map-bg-svg"
+              loading="lazy"
             />
 
             {pins.map((pin, i) => {

@@ -73,6 +73,10 @@ export default function BatchDirectory({ onSelectBatch }) {
                   <img
                     src={b.photo}
                     alt={`Foto ${b.label}`}
+                    loading="lazy"
+                    decoding="async"
+                    width="270"
+                    height="160"
                     onLoad={() => handleImageLoad(b.id)}
                     onError={() => handleImageError(b.id)}
                     style={{
@@ -82,7 +86,10 @@ export default function BatchDirectory({ onSelectBatch }) {
                   />
                 </div>
                 <div className="batch-body">
-                  <h3>{b.label}</h3>
+                  <h3>
+                    {b.label}
+                    {b.soon && <span className="soon-badge">Soon</span>}
+                  </h3>
                   <div className="batch-stats">
                     <div>
                       <b>{jumlahSiswa}</b>Alumni
@@ -91,10 +98,12 @@ export default function BatchDirectory({ onSelectBatch }) {
                       <b>{b.tahun}</b>Tahun Lulus
                     </div>
                   </div>
+                  {b.soon && <p className="soon-notice">Data belum tersedia</p>}
                   <button
                     className="btn btn-outline"
-                    onClick={() => onSelectBatch(b.id)}>
-                    Lihat Daftar Murid
+                    onClick={() => onSelectBatch(b.id)}
+                    disabled={b.soon}>
+                    {b.soon ? 'Coming Soon' : 'Lihat Daftar Murid'}
                   </button>
                 </div>
               </div>

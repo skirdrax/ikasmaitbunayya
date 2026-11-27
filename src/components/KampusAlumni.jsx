@@ -83,7 +83,14 @@ export default function KampusAlumni() {
                   key={index}
                   data-aos="zoom-in"
                   data-aos-delay={delay}>
-                  <img src={kampus.logo} alt={kampus.nama} />
+                  <img
+                    src={kampus.logo}
+                    alt={kampus.nama}
+                    loading="lazy"
+                    decoding="async"
+                    width="100"
+                    height="100"
+                  />
                 </div>
               );
             })}

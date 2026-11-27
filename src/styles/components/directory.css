@@ -128,6 +128,37 @@
   font-size: 20px;
   font-weight: 600;
   color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.soon-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  color: #92400e;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid #fcd34d;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  animation: pulse-soft 2s ease-in-out infinite;
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.soon-notice {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #92400e;
+  font-weight: 500;
 }
 
 .batch-stats {

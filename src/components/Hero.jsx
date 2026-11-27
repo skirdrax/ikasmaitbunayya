@@ -192,7 +192,14 @@ export default function Hero({ onSearchResult }) {
                           handleSelectSuggestion(student);
                         }}>
                         <div className="suggestion-avatar">
-                          <img src={student.foto} alt={student.nama} />
+                          <img
+                            src={student.foto}
+                            alt={student.nama}
+                            loading="lazy"
+                            decoding="async"
+                            width="42"
+                            height="42"
+                          />
                         </div>
                         <div className="suggestion-info">
                           <div className="suggestion-name">{student.nama}</div>

@@ -77,12 +77,36 @@
 .overlay-head h2 {
   font-size: clamp(24px, 3vw, 32px);
   color: #1a1a1a;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
 .overlay-head p {
   margin-top: 6px;
   font-size: 14.5px;
   color: #4a4a4a;
+}
+
+.soon-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  color: #92400e;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid #fcd34d;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  animation: pulse-soft 2s ease-in-out infinite;
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
 }
 
 /* ======================================== */

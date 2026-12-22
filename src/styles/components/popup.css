@@ -5,14 +5,14 @@
 .popup-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(8px);
+  background: rgba(0, 0, 0, 0.55);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 999999;
   padding: 20px;
-  animation: popupFadeIn 0.3s ease;
+  animation: popupFadeIn 0.2s ease-out;
+  will-change: opacity;
 }
 
 @keyframes popupFadeIn {
@@ -29,11 +29,12 @@
 .popup-container {
   background: #ffffff;
   border-radius: 20px;
-  max-width: 480px;
+  border-top: 4px solid var(--gold);
+  max-width: 460px;
   width: 100%;
-  padding: 40px 36px 32px;
+  padding: 36px 32px 28px;
   position: relative;
-  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 24px 56px rgba(122, 18, 36, 0.22);
   text-align: center;
   animation: popupSlideUp 0.3s ease;
 }
@@ -68,15 +69,24 @@
 }
 
 .popup-icon {
-  font-size: 48px;
-  display: block;
-  margin-bottom: 12px;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.popup-logo {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(122, 18, 36, 0.14);
 }
 
 .popup-title {
-  font-size: 20px;
+  font-family: var(--serif);
+  font-size: 22px;
   font-weight: 700;
-  color: #1a1a1a;
+  color: var(--forest);
   margin-bottom: 12px;
   font-family: 'Playfair Display', serif;
 }

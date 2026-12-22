@@ -6,6 +6,14 @@ export default function Footer() {
       <div className="footer-top">
         <div className="footer-brand">
           <div className="logo">
+            <img
+              src="/logo-ika.jpg"
+              alt="Logo IKA SMA IT Bunayya"
+              className="logo-img"
+              width="40"
+              height="40"
+              loading="lazy"
+            />
             <div>
               IKA SMA IT BUNAYYA
               <small
@@ -25,7 +33,9 @@ export default function Footer() {
               className="social-icon"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Instagram"
+              aria-label="Instagram @taxidi_gnosis.angcor"
+              title="@taxidi_gnosis.angcor"
+              data-tooltip="@taxidi_gnosis.angcor"
               data-aos="fade-up"
               data-aos-delay="200">
               <svg
@@ -41,7 +51,9 @@ export default function Footer() {
               className="social-icon"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Instagram"
+              aria-label="Instagram @zwevten_margadarsana"
+              title="@zwevten_margadarsana"
+              data-tooltip="@zwevten_margadarsana"
               data-aos="fade-up"
               data-aos-delay="200">
               <svg
@@ -57,7 +69,9 @@ export default function Footer() {
               className="social-icon"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Instagram"
+              aria-label="Instagram @proast.vel_"
+              title="@proast.vel_"
+              data-tooltip="@proast.vel_"
               data-aos="fade-up"
               data-aos-delay="200">
               <svg

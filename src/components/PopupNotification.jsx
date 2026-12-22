@@ -31,10 +31,21 @@ export default function PopupNotification() {
   return (
     <div className="popup-overlay" onClick={handleClose}>
       <div className="popup-container" onClick={(e) => e.stopPropagation()}>
-        <button className="popup-close" onClick={handleClose}>
+        <button
+          className="popup-close"
+          onClick={handleClose}
+          aria-label="Tutup pop up">
           ✕
         </button>
-        <div className="popup-icon"></div>
+        <div className="popup-icon">
+          <img
+            src="/logo-ika.jpg"
+            alt="Logo IKA SMA IT Bunayya"
+            className="popup-logo"
+            width="64"
+            height="64"
+          />
+        </div>
         <h3 className="popup-title">Selamat Datang di IKA SMA IT Bunayya</h3>
         <p className="popup-text">
           Mohon maaf jika performa website kurang optimal. Kami berkomitmen

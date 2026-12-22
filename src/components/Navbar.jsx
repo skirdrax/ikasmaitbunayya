@@ -73,6 +73,13 @@ export default function Navbar({ onSaranClick }) {
       className={`${scrolled ? 'scrolled' : ''} ${!visible ? 'nav-hidden' : ''}`}>
       <nav className="navbar">
         <div className="logo">
+          <img
+            src="/logo-ika.jpg"
+            alt="Logo IKA SMA IT Bunayya"
+            className="logo-img"
+            width="40"
+            height="40"
+          />
           <div>
             IKA SMA IT BUNAYYA
             <small>Ikatan Keluarga Alumni SMA IT BUNAYYA</small>

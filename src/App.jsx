@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, lazy, Suspense } from 'react';
 import { Helmet } from 'react-helmet-async';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -6,12 +6,13 @@ import MapSection from './components/MapSection';
 import BatchDirectory from './components/BatchDirectory';
 import ManfaatIKA from './components/ManfaatIKA';
 import KampusAlumni from './components/KampusAlumni';
-import StudentOverlay from './components/StudentOverlay';
-import ProfileModal from './components/ProfileModal';
-import SaranPage from './components/SaranPage';
 import Footer from './components/Footer';
-import PopupNotification from './components/PopupNotification'; // ← TAMBAH
 import './styles/index.css';
+
+const StudentOverlay = lazy(() => import('./components/StudentOverlay'));
+const ProfileModal = lazy(() => import('./components/ProfileModal'));
+const SaranPage = lazy(() => import('./components/SaranPage'));
+const PopupNotification = lazy(() => import('./components/PopupNotification'));
 
 function App() {
   const [selectedBatch, setSelectedBatch] = useState(null);
@@ -38,7 +39,11 @@ function App() {
 
   // Jika halaman Saran aktif, tampilkan itu saja
   if (showSaranPage) {
-    return <SaranPage onBack={() => setShowSaranPage(false)} />;
+    return (
+      <Suspense fallback={null}>
+        <SaranPage onBack={() => setShowSaranPage(false)} />
+      </Suspense>
+    );
   }
 
   return (
@@ -91,7 +96,7 @@ function App() {
         />
         <meta
           name="twitter:description"
-          content="Ikatan Alumni SMAIT Bunayya. Wadah silaturahmi, kolaborasi, dan kontribusi alumni SMA IT Bunayya."
+          content="Ikatan Alumni SMAIT Bunayya (SMA IT Bunayya) Kota Tangerang. Wadah silaturahmi, kolaborasi, dan kontribusi alumni dari setiap angkatan."
         />
         <meta
           name="twitter:image"
@@ -101,9 +106,50 @@ function App() {
         {/* ===== Canonical URL ===== */}
         <link rel="canonical" href="https://ika-smaitbunayya.web.id" />
 
-        {/* ===== Favicon ===== */}
+        {/* ===== Favicon & Theme ===== */}
+        <meta name="theme-color" content="#7a1224" />
         <link rel="icon" type="image/png" href="/favicon.png" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+        {/* ===== Structured Data (JSON-LD) ===== */}
+        <script type="application/ld+json">
+          {JSON.stringify([
+            {
+              '@context': 'https://schema.org',
+              '@type': 'Organization',
+              name: 'IKA SMAIT Bunayya',
+              alternateName: [
+                'SMAIT Bunayya',
+                'SMA IT Bunayya',
+                'Ikatan Alumni SMAIT Bunayya',
+                'Ikatan Keluarga Alumni SMA IT Bunayya',
+              ],
+              url: 'https://ika-smaitbunayya.web.id',
+              logo: 'https://ika-smaitbunayya.web.id/logo-ika.jpg',
+              address: {
+                '@type': 'PostalAddress',
+                streetAddress:
+                  'Jl. Raya Villa Tangerang Indah, RT.003/RW.011, Periuk',
+                addressLocality: 'Kota Tangerang',
+                addressRegion: 'Banten',
+                postalCode: '15131',
+                addressCountry: 'ID',
+              },
+            },
+            {
+              '@context': 'https://schema.org',
+              '@type': 'WebSite',
+              name: 'IKA SMAIT Bunayya',
+              alternateName: ['SMAIT Bunayya', 'SMA IT Bunayya'],
+              url: 'https://ika-smaitbunayya.web.id',
+              potentialAction: {
+                '@type': 'SearchAction',
+                target: 'https://ika-smaitbunayya.web.id/?q={search_term_string}',
+                'query-input': 'required name=search_term_string',
+              },
+            },
+          ])}
+        </script>
       </Helmet>
 
       <Navbar onSaranClick={() => setShowSaranPage(true)} />
@@ -114,23 +160,25 @@ function App() {
       <KampusAlumni />
       <Footer />
 
-      {selectedBatch && (
-        <StudentOverlay
-          batchId={selectedBatch}
-          onBack={handleBackToDirectory}
-          onSelectStudent={setSelectedStudent}
-        />
-      )}
+      <Suspense fallback={null}>
+        {selectedBatch && (
+          <StudentOverlay
+            batchId={selectedBatch}
+            onBack={handleBackToDirectory}
+            onSelectStudent={setSelectedStudent}
+          />
+        )}
 
-      {selectedStudent && (
-        <ProfileModal
-          student={selectedStudent}
-          onClose={() => setSelectedStudent(null)}
-        />
-      )}
+        {selectedStudent && (
+          <ProfileModal
+            student={selectedStudent}
+            onClose={() => setSelectedStudent(null)}
+          />
+        )}
 
-      {/* ===== POPUP NOTIFIKASI ===== */}
-      <PopupNotification />
+        {/* ===== POPUP NOTIFIKASI ===== */}
+        <PopupNotification />
+      </Suspense>
     </>
   );
 }

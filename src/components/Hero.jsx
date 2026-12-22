@@ -78,11 +78,11 @@ export default function Hero({ onSearchResult }) {
     setSelectedStudent(null);
     setShowNotFound(false);
 
-    if (value.length > 0) {
-      const searchTerm = value.toLowerCase();
+    if (value.trim().length > 0) {
+      const words = value.trim().toLowerCase().split(/\s+/);
       const filtered = students.filter((student) => {
         const namaLower = student.nama.toLowerCase();
-        return namaLower.startsWith(searchTerm);
+        return words.every((word) => namaLower.includes(word));
       });
       setSuggestions(filtered.slice(0, 5));
       setShowSuggestions(true);
@@ -93,8 +93,11 @@ export default function Hero({ onSearchResult }) {
   };
 
   const handleSelectSuggestion = (student) => {
-    setQuery(student.nama);
-    setSelectedStudent(student);
+    if (onSearchResult) {
+      onSearchResult(student);
+    }
+    setQuery('');
+    setSelectedStudent(null);
     setSuggestions([]);
     setShowSuggestions(false);
     setShowNotFound(false);

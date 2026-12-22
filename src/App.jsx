@@ -4,7 +4,6 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import MapSection from './components/MapSection';
 import BatchDirectory from './components/BatchDirectory';
-import ManfaatIKA from './components/ManfaatIKA';
 import KampusAlumni from './components/KampusAlumni';
 import Footer from './components/Footer';
 import './styles/index.css';
@@ -12,12 +11,26 @@ import './styles/index.css';
 const StudentOverlay = lazy(() => import('./components/StudentOverlay'));
 const ProfileModal = lazy(() => import('./components/ProfileModal'));
 const SaranPage = lazy(() => import('./components/SaranPage'));
+const TentangPage = lazy(() => import('./components/TentangPage'));
 const PopupNotification = lazy(() => import('./components/PopupNotification'));
 
 function App() {
   const [selectedBatch, setSelectedBatch] = useState(null);
   const [selectedStudent, setSelectedStudent] = useState(null);
   const [showSaranPage, setShowSaranPage] = useState(false);
+  const [showTentangPage, setShowTentangPage] = useState(() => {
+    return sessionStorage.getItem('ika_show_tentang') === 'true';
+  });
+
+  const handleOpenTentang = () => {
+    sessionStorage.setItem('ika_show_tentang', 'true');
+    setShowTentangPage(true);
+  };
+
+  const handleCloseTentang = () => {
+    sessionStorage.removeItem('ika_show_tentang');
+    setShowTentangPage(false);
+  };
 
   const handleSearchResult = (student) => {
     setSelectedStudent(student);
@@ -42,6 +55,15 @@ function App() {
     return (
       <Suspense fallback={null}>
         <SaranPage onBack={() => setShowSaranPage(false)} />
+      </Suspense>
+    );
+  }
+
+  // Jika halaman Tentang aktif, tampilkan itu saja
+  if (showTentangPage) {
+    return (
+      <Suspense fallback={null}>
+        <TentangPage onBack={handleCloseTentang} />
       </Suspense>
     );
   }
@@ -152,11 +174,13 @@ function App() {
         </script>
       </Helmet>
 
-      <Navbar onSaranClick={() => setShowSaranPage(true)} />
+      <Navbar
+        onSaranClick={() => setShowSaranPage(true)}
+        onTentangClick={handleOpenTentang}
+      />
       <Hero onSearchResult={handleSearchResult} />
       <MapSection />
       <BatchDirectory onSelectBatch={setSelectedBatch} />
-      <ManfaatIKA />
       <KampusAlumni />
       <Footer />
 

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 
-export default function Navbar({ onSaranClick }) {
+export default function Navbar({ onSaranClick, onTentangClick }) {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [visible, setVisible] = useState(true);
@@ -115,15 +115,6 @@ export default function Navbar({ onSaranClick }) {
             Direktori
           </a>
           <a
-            href="#manfaat"
-            className={activeMenu === 'manfaat' ? 'active' : ''}
-            onClick={(e) => {
-              e.preventDefault();
-              handleMenuClick('manfaat');
-            }}>
-            Manfaat
-          </a>
-          <a
             href="#kampus"
             className={activeMenu === 'kampus' ? 'active' : ''}
             onClick={(e) => {
@@ -131,6 +122,15 @@ export default function Navbar({ onSaranClick }) {
               handleMenuClick('kampus');
             }}>
             Kampus Alumni
+          </a>
+          <a
+            href="#tentang"
+            onClick={(e) => {
+              e.preventDefault();
+              setIsOpen(false);
+              if (onTentangClick) onTentangClick();
+            }}>
+            Tentang
           </a>
         </div>
 
@@ -167,16 +167,19 @@ export default function Navbar({ onSaranClick }) {
             Direktori
           </a>
           <a
-            href="#manfaat"
-            className={activeMenu === 'manfaat' ? 'active' : ''}
-            onClick={() => handleMenuClick('manfaat')}>
-            Manfaat
-          </a>
-          <a
             href="#kampus"
             className={activeMenu === 'kampus' ? 'active' : ''}
             onClick={() => handleMenuClick('kampus')}>
             Kampus Alumni
+          </a>
+          <a
+            href="#tentang"
+            onClick={(e) => {
+              e.preventDefault();
+              setIsOpen(false);
+              if (onTentangClick) onTentangClick();
+            }}>
+            Tentang
           </a>
           <button
             className="btn btn-report mobile-report"

@@ -22,7 +22,7 @@ export default function TeacherDirectory({ onOpen }) {
               className="batch-photo"
               style={{ height: 'clamp(220px, 28vw, 340px)' }}>
               <img
-                src="/public/assets/angkatan/4.webp"
+                src="/assets/angkatan/4.webp"
                 alt="Direktori Guru SMA IT Bunayya"
                 loading="lazy"
                 decoding="async"

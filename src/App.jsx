@@ -1,13 +1,15 @@
-import { useState, lazy, Suspense } from 'react';
+import { useState, useEffect, lazy, Suspense } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import MapSection from './components/MapSection';
 import BatchDirectory from './components/BatchDirectory';
+import TeacherDirectory from './components/TeacherDirectory';
 import KampusAlumni from './components/KampusAlumni';
 import Footer from './components/Footer';
 import './styles/index.css';
 
 const StudentOverlay = lazy(() => import('./components/StudentOverlay'));
+const TeacherOverlay = lazy(() => import('./components/TeacherOverlay'));
 const ProfileModal = lazy(() => import('./components/ProfileModal'));
 const SaranPage = lazy(() => import('./components/SaranPage'));
 const TentangPage = lazy(() => import('./components/TentangPage'));
@@ -27,6 +29,19 @@ function App() {
       sessionStorage.removeItem('ika_selected_batch');
     }
   };
+  const [selectedTeacherDir, setSelectedTeacherDirState] = useState(() => {
+    return sessionStorage.getItem('ika_selected_teacher_dir') === 'true';
+  });
+
+  const setSelectedTeacherDir = (open) => {
+    setSelectedTeacherDirState(open);
+    if (open) {
+      sessionStorage.setItem('ika_selected_teacher_dir', 'true');
+    } else {
+      sessionStorage.removeItem('ika_selected_teacher_dir');
+    }
+  };
+
   const [selectedStudent, setSelectedStudent] = useState(null);
   const [showSaranPage, setShowSaranPage] = useState(false);
   const [showTentangPage, setShowTentangPage] = useState(() => {
@@ -62,6 +77,17 @@ function App() {
   };
 
   // Jika halaman Saran aktif, tampilkan itu saja
+  useEffect(() => {
+    if (selectedBatch || selectedTeacherDir) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [selectedBatch, selectedTeacherDir]);
+
   if (showSaranPage) {
     return (
       <Suspense fallback={null}>
@@ -88,6 +114,7 @@ function App() {
       <Hero onSearchResult={handleSearchResult} />
       <MapSection />
       <BatchDirectory onSelectBatch={setSelectedBatch} />
+      <TeacherDirectory onOpen={() => setSelectedTeacherDir(true)} />
       <KampusAlumni />
       <Footer />
 
@@ -100,6 +127,9 @@ function App() {
           />
         )}
 
+        {selectedTeacherDir && (
+          <TeacherOverlay onClose={() => setSelectedTeacherDir(false)} />
+        )}
         {selectedStudent && (
           <ProfileModal
             student={selectedStudent}

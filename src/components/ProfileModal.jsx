@@ -59,7 +59,13 @@ export default function ProfileModal({ student, onClose }) {
 
           <div className="modal-socials">
             <a
-              href={student.linkedin || '#'}
+              href={
+                student.linkedin
+                  ? student.linkedin.startsWith('http')
+                    ? student.linkedin
+                    : `https://linkedin.com/in/${student.linkedin.replace(/^@|^in\//, '')}`
+                  : '#'
+              }
               target={student.linkedin ? '_blank' : undefined}
               rel={student.linkedin ? 'noopener noreferrer' : undefined}
               title="LinkedIn">
@@ -76,7 +82,13 @@ export default function ProfileModal({ student, onClose }) {
               </svg>
             </a>
             <a
-              href={student.instagram || '#'}
+              href={
+                student.instagram
+                  ? student.instagram.startsWith('http')
+                    ? student.instagram
+                    : `https://instagram.com/${student.instagram.replace(/^@/, '')}`
+                  : '#'
+              }
               target={student.instagram ? '_blank' : undefined}
               rel={student.instagram ? 'noopener noreferrer' : undefined}
               title="Instagram">

@@ -127,8 +127,8 @@ export const angkatan2024 = [
     kota: 'Indramayu',
     angkatan: 2024,
     foto: 'https://drive.google.com/file/d/14xZbpO7XYyaMR7Va0Q4AMrkn3hz4Rpfe/view?usp=drive_link',
-    linkedin: '',
-    instagram: '',
+    linkedin: 'sakhiardra',
+    instagram: 'skhiii_adrr',
     email: '',
   },
   {

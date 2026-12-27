@@ -7,6 +7,9 @@ export const angkatan2026 = [
     kota: 'Sumedang',
     angkatan: 2026,
     foto: 'https://ui-avatars.com/api/?name=Mufid+Abdurrohman&background=1A4D3E&color=F7F5F0&size=160',
+    linkedin: '',
+    instagram: '',
+    email: '',
   },
   {
     id: 36,
@@ -16,6 +19,9 @@ export const angkatan2026 = [
     kota: 'Tangerang',
     angkatan: 2026,
     foto: 'https://ui-avatars.com/api/?name=Rendra+Dwi+Dharmawan&background=1A4D3E&color=F7F5F0&size=160',
+    linkedin: '',
+    instagram: '',
+    email: '',
   },
   {
     id: 37,
@@ -25,6 +31,9 @@ export const angkatan2026 = [
     kota: 'Malang',
     angkatan: 2026,
     foto: 'https://ui-avatars.com/api/?name=Muhammad+Zidna+Argi&background=1A4D3E&color=F7F5F0&size=160',
+    linkedin: '',
+    instagram: '',
+    email: '',
   },
   {
     id: 38,
@@ -34,6 +43,9 @@ export const angkatan2026 = [
     kota: 'Semarang',
     angkatan: 2026,
     foto: 'https://ui-avatars.com/api/?name=Annisa+Zahra+Puspita+Sari&background=1A4D3E&color=F7F5F0&size=160',
+    linkedin: '',
+    instagram: '',
+    email: '',
   },
   {
     id: 39,
@@ -43,6 +55,9 @@ export const angkatan2026 = [
     kota: '-',
     angkatan: 2026,
     foto: 'https://ui-avatars.com/api/?name=Berliana+Al+AHanun&background=1A4D3E&color=F7F5F0&size=160',
+    linkedin: '',
+    instagram: '',
+    email: '',
   },
   {
     id: 40,
@@ -52,6 +67,9 @@ export const angkatan2026 = [
     kota: '-',
     angkatan: 2026,
     foto: 'https://ui-avatars.com/api/?name=Muhammad+Rafif+Jaelani&background=1A4D3E&color=F7F5F0&size=160',
+    linkedin: '',
+    instagram: '',
+    email: '',
   },
   {
     id: 41,
@@ -61,6 +79,9 @@ export const angkatan2026 = [
     kota: 'Bandar Lampung',
     angkatan: 2026,
     foto: 'https://ui-avatars.com/api/?name=Sabita+Mutia+Aisyiyah&background=1A4D3E&color=F7F5F0&size=160',
+    linkedin: '',
+    instagram: '',
+    email: '',
   },
   {
     id: 42,
@@ -70,6 +91,9 @@ export const angkatan2026 = [
     kota: 'Salatiga',
     angkatan: 2026,
     foto: 'https://ui-avatars.com/api/?name=Thoriq+Alabana+Ramadhan&background=1A4D3E&color=F7F5F0&size=160',
+    linkedin: '',
+    instagram: '',
+    email: '',
   },
   {
     id: 43,
@@ -79,6 +103,9 @@ export const angkatan2026 = [
     kota: 'Bandar Lampung',
     angkatan: 2026,
     foto: 'https://ui-avatars.com/api/?name=Queen+Audry+Wisesha&background=1A4D3E&color=F7F5F0&size=160',
+    linkedin: '',
+    instagram: '',
+    email: '',
   },
   {
     id: 44,
@@ -88,6 +115,9 @@ export const angkatan2026 = [
     kota: 'Bandar Lampung',
     angkatan: 2026,
     foto: 'https://ui-avatars.com/api/?name=Rizki+Putra+Pratama&background=1A4D3E&color=F7F5F0&size=160',
+    linkedin: '',
+    instagram: '',
+    email: '',
   },
   {
     id: 45,
@@ -97,6 +127,9 @@ export const angkatan2026 = [
     kota: 'DKI Jakarta',
     angkatan: 2026,
     foto: 'https://ui-avatars.com/api/?name=Myiesha+Laura+Rossy+Tawaluyan&background=1A4D3E&color=F7F5F0&size=160',
+    linkedin: '',
+    instagram: '',
+    email: '',
   },
   {
     id: 46,
@@ -106,6 +139,9 @@ export const angkatan2026 = [
     kota: 'Purwokerto',
     angkatan: 2026,
     foto: 'https://ui-avatars.com/api/?name=Sahid+Hidayat&background=1A4D3E&color=F7F5F0&size=160',
+    linkedin: '',
+    instagram: '',
+    email: '',
   },
   {
     id: 47,
@@ -115,5 +151,8 @@ export const angkatan2026 = [
     kota: 'Banyuwangi',
     angkatan: 2026,
     foto: 'https://ui-avatars.com/api/?name=Muhammad+Syaamil+Islami&background=1A4D3E&color=F7F5F0&size=160',
+    linkedin: '',
+    instagram: '',
+    email: '',
   },
 ];

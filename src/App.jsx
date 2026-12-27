@@ -14,7 +14,19 @@ const TentangPage = lazy(() => import('./components/TentangPage'));
 const PopupNotification = lazy(() => import('./components/PopupNotification'));
 
 function App() {
-  const [selectedBatch, setSelectedBatch] = useState(null);
+  const [selectedBatch, setSelectedBatchState] = useState(() => {
+    const saved = sessionStorage.getItem('ika_selected_batch');
+    return saved ? JSON.parse(saved) : null;
+  });
+
+  const setSelectedBatch = (batchId) => {
+    setSelectedBatchState(batchId);
+    if (batchId) {
+      sessionStorage.setItem('ika_selected_batch', JSON.stringify(batchId));
+    } else {
+      sessionStorage.removeItem('ika_selected_batch');
+    }
+  };
   const [selectedStudent, setSelectedStudent] = useState(null);
   const [showSaranPage, setShowSaranPage] = useState(false);
   const [showTentangPage, setShowTentangPage] = useState(() => {

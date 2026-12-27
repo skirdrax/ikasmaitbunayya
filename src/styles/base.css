@@ -154,3 +154,84 @@ button {
   border-color: var(--gold-metal);
   transform: translateY(-2px);
 }
+
+/* ===== TENTANG PAGE ENTRANCE ANIMATION ===== */
+@keyframes tentangEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.tentang-page {
+  animation: tentangEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ===== TENTANG LOADING SCREEN ===== */
+@keyframes tentangSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes tentangPulse {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.tentang-loader {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  background: var(--bg);
+}
+
+.tentang-loader-ring {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  box-shadow: 0 10px 30px rgba(122, 18, 36, 0.12);
+}
+
+.tentang-loader-ring::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 3px solid rgba(217, 155, 38, 0.2);
+  border-top-color: var(--gold);
+  border-right-color: var(--forest);
+  animation: tentangSpin 0.85s linear infinite;
+}
+
+.tentang-loader-ring img {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+.tentang-loader-text {
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--forest);
+  letter-spacing: 0.3px;
+  animation: tentangPulse 1.2s ease-in-out infinite;
+}

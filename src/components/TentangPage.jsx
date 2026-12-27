@@ -1,6 +1,25 @@
+import { useState, useEffect } from 'react';
 import ManfaatIKA from './ManfaatIKA';
 
 export default function TentangPage({ onBack }) {
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setLoading(false), 650);
+    return () => clearTimeout(timer);
+  }, []);
+
+  if (loading) {
+    return (
+      <div className="tentang-loader">
+        <div className="tentang-loader-ring">
+          <img src="/favicon.png" alt="IKA SMA IT Bunayya" />
+        </div>
+        <p className="tentang-loader-text">Memuat Tentang IKA...</p>
+      </div>
+    );
+  }
+
   return (
     <div className="tentang-page" style={{ minHeight: '100vh', background: 'var(--bg)' }}>
       <div

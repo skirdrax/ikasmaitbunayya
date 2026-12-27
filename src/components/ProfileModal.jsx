@@ -31,6 +31,7 @@ export default function ProfileModal({ student, onClose }) {
           <div className="modal-photo">
             <img
               src={student.foto}
+              referrerPolicy="no-referrer"
               alt={student.nama}
               loading="lazy"
               decoding="async"
@@ -57,7 +58,11 @@ export default function ProfileModal({ student, onClose }) {
           </div>
 
           <div className="modal-socials">
-            <a href="#" title="LinkedIn">
+            <a
+              href={student.linkedin || '#'}
+              target={student.linkedin ? '_blank' : undefined}
+              rel={student.linkedin ? 'noopener noreferrer' : undefined}
+              title="LinkedIn">
               <svg
                 width="16"
                 height="16"
@@ -70,7 +75,11 @@ export default function ProfileModal({ student, onClose }) {
                 <circle cx="4" cy="4" r="2" />
               </svg>
             </a>
-            <a href="#" title="Instagram">
+            <a
+              href={student.instagram || '#'}
+              target={student.instagram ? '_blank' : undefined}
+              rel={student.instagram ? 'noopener noreferrer' : undefined}
+              title="Instagram">
               <svg
                 width="16"
                 height="16"
@@ -83,7 +92,9 @@ export default function ProfileModal({ student, onClose }) {
                 <circle cx="17.5" cy="6.5" r="1" />
               </svg>
             </a>
-            <a href="#" title="Email">
+            <a
+              href={student.email ? `mailto:${student.email}` : '#'}
+              title="Email">
               <svg
                 width="16"
                 height="16"

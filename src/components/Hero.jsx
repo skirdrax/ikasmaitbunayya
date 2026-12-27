@@ -197,6 +197,7 @@ export default function Hero({ onSearchResult }) {
                         <div className="suggestion-avatar">
                           <img
                             src={student.foto}
+                            referrerPolicy="no-referrer"
                             alt={student.nama}
                             loading="lazy"
                             decoding="async"

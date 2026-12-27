@@ -7,6 +7,9 @@ export const angkatan2027 = [
     kota: '-',
     angkatan: 0,
     foto: 'https://ui-avatars.com/api/?name=Alumni+Ke+1&background=1A4D3E&color=F7F5F0&size=160',
+    linkedin: '',
+    instagram: '',
+    email: '',
   },
   {
     id: 49,
@@ -16,6 +19,9 @@ export const angkatan2027 = [
     kota: '-',
     angkatan: 0,
     foto: 'https://ui-avatars.com/api/?name=Alumni+Ke+2&background=1A4D3E&color=F7F5F0&size=160',
+    linkedin: '',
+    instagram: '',
+    email: '',
   },
   {
     id: 50,
@@ -25,6 +31,9 @@ export const angkatan2027 = [
     kota: '-',
     angkatan: 0,
     foto: 'https://ui-avatars.com/api/?name=Alumni+Ke+3&background=1A4D3E&color=F7F5F0&size=160',
+    linkedin: '',
+    instagram: '',
+    email: '',
   },
   {
     id: 51,
@@ -34,6 +43,9 @@ export const angkatan2027 = [
     kota: '-',
     angkatan: 0,
     foto: 'https://ui-avatars.com/api/?name=Alumni+Ke+4&background=1A4D3E&color=F7F5F0&size=160',
+    linkedin: '',
+    instagram: '',
+    email: '',
   },
   {
     id: 52,
@@ -43,6 +55,9 @@ export const angkatan2027 = [
     kota: '-',
     angkatan: 0,
     foto: 'https://ui-avatars.com/api/?name=Alumni+Ke+5&background=1A4D3E&color=F7F5F0&size=160',
+    linkedin: '',
+    instagram: '',
+    email: '',
   },
   {
     id: 53,
@@ -52,6 +67,9 @@ export const angkatan2027 = [
     kota: '-',
     angkatan: 0,
     foto: 'https://ui-avatars.com/api/?name=Alumni+Ke+6&background=1A4D3E&color=F7F5F0&size=160',
+    linkedin: '',
+    instagram: '',
+    email: '',
   },
   {
     id: 54,
@@ -61,6 +79,9 @@ export const angkatan2027 = [
     kota: '-',
     angkatan: 0,
     foto: 'https://ui-avatars.com/api/?name=Alumni+Ke+7&background=1A4D3E&color=F7F5F0&size=160',
+    linkedin: '',
+    instagram: '',
+    email: '',
   },
   {
     id: 55,
@@ -70,6 +91,9 @@ export const angkatan2027 = [
     kota: '-',
     angkatan: 0,
     foto: 'https://ui-avatars.com/api/?name=Alumni+Ke+8&background=1A4D3E&color=F7F5F0&size=160',
+    linkedin: '',
+    instagram: '',
+    email: '',
   },
   {
     id: 56,
@@ -79,6 +103,9 @@ export const angkatan2027 = [
     kota: '-',
     angkatan: 0,
     foto: 'https://ui-avatars.com/api/?name=Alumni+Ke+9&background=1A4D3E&color=F7F5F0&size=160',
+    linkedin: '',
+    instagram: '',
+    email: '',
   },
   {
     id: 57,
@@ -88,5 +115,8 @@ export const angkatan2027 = [
     kota: '-',
     angkatan: 0,
     foto: 'https://ui-avatars.com/api/?name=Alumni+Ke+10&background=1A4D3E&color=F7F5F0&size=160',
+    linkedin: '',
+    instagram: '',
+    email: '',
   },
 ];

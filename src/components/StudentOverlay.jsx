@@ -256,6 +256,7 @@ export default function StudentOverlay({ batchId, onBack, onSelectStudent }) {
                 <div className="student-photo">
                   <img
                     src={s.foto}
+                    referrerPolicy="no-referrer"
                     alt={s.nama}
                     loading="lazy"
                     decoding="async"

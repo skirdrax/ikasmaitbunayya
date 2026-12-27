@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 
 export default function SaranPage({ onBack }) {
+  const [pageLoading, setPageLoading] = useState(true);
   const [formData, setFormData] = useState({
     name: '',
     angkatan: '',
@@ -10,6 +11,40 @@ export default function SaranPage({ onBack }) {
   const [isLoading, setIsLoading] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
+
+  // ===== LOADING SCREEN & SCROLL TOP =====
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    const timer = setTimeout(() => setPageLoading(false), 650);
+    if (pageLoading) {
+    return (
+      <div className="saran-loader">
+        <div className="saran-loader-icon">
+          <svg
+            width="34"
+            height="34"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+          </svg>
+        </div>
+        <div className="saran-loader-dots">
+          <span />
+          <span />
+          <span />
+        </div>
+        <p className="saran-loader-text">Menyiapkan Kotak Saran &amp; Masukan...</p>
+        <div className="saran-loader-bar" />
+      </div>
+    );
+  }
+
+  return () => clearTimeout(timer);
+  }, []);
 
   // ===== TANGKAP TOMBOL BACK BROWSER =====
   useEffect(() => {
@@ -25,7 +60,34 @@ export default function SaranPage({ onBack }) {
 
     window.addEventListener('popstate', handlePopState);
 
-    return () => {
+    if (pageLoading) {
+    return (
+      <div className="saran-loader">
+        <div className="saran-loader-icon">
+          <svg
+            width="34"
+            height="34"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+          </svg>
+        </div>
+        <div className="saran-loader-dots">
+          <span />
+          <span />
+          <span />
+        </div>
+        <p className="saran-loader-text">Menyiapkan Kotak Saran &amp; Masukan...</p>
+        <div className="saran-loader-bar" />
+      </div>
+    );
+  }
+
+  return () => {
       window.removeEventListener('popstate', handlePopState);
     };
   }, [onBack]);
@@ -85,6 +147,33 @@ export default function SaranPage({ onBack }) {
         setIsLoading(false);
       });
   };
+
+  if (pageLoading) {
+    return (
+      <div className="saran-loader">
+        <div className="saran-loader-icon">
+          <svg
+            width="34"
+            height="34"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+          </svg>
+        </div>
+        <div className="saran-loader-dots">
+          <span />
+          <span />
+          <span />
+        </div>
+        <p className="saran-loader-text">Menyiapkan Kotak Saran &amp; Masukan...</p>
+        <div className="saran-loader-bar" />
+      </div>
+    );
+  }
 
   return (
     <div className="saran-page">

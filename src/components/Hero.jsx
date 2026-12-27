@@ -192,6 +192,7 @@ export default function Hero({ onSearchResult }) {
                         className="search-suggestion-item"
                         onMouseDown={(e) => {
                           e.preventDefault();
+                          document.activeElement?.blur();
                           handleSelectSuggestion(student);
                         }}>
                         <div className="suggestion-avatar">

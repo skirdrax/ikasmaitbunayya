@@ -5,6 +5,7 @@ export default function TentangPage({ onBack }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    window.scrollTo(0, 0);
     const timer = setTimeout(() => setLoading(false), 650);
     return () => clearTimeout(timer);
   }, []);

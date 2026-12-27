@@ -14,10 +14,7 @@ export default function TeacherDirectory({ onOpen }) {
         </div>
 
         <div className="batch-grid" style={{ gridTemplateColumns: '1fr' }}>
-          <div
-            className="batch-card"
-            onClick={onOpen}
-            style={{ cursor: 'pointer' }}>
+          <div className="batch-card">
             <div
               className="batch-photo"
               style={{ height: 'clamp(220px, 28vw, 340px)' }}>
@@ -47,6 +44,7 @@ export default function TeacherDirectory({ onOpen }) {
                 style={{
                   position: 'relative',
                   zIndex: 2,
+                  cursor: 'pointer',
                   display: 'inline-flex',
                   justifyContent: 'center',
                   padding: '12px 28px',
